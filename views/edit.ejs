@@ -1,0 +1,23 @@
+<%- include('partials/_head', { title: 'Editar post' }) %>
+<%- include('partials/_header') %>
+
+<main>
+  <form class="form" action="/posts/<%= post.id %>?_method=PUT" method="POST">
+    <h2 style="margin:0 0 8px">Editar post</h2>
+    <label for="title">Título</label>
+    <input id="title" name="title" value="<%- post.title %>" required />
+
+    <label for="content">Contenido</label>
+    <textarea id="content" name="content" required><%- post.content %></textarea>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Guardar cambios</button>
+      <a class="btn btn-outline" href="/">Cancelar</a>
+    </div>
+  </form>
+</main>
+
+<footer class="footer">Hecho con ♥ usando Express + EJS</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<%- include('partials/_head', { title: 'Nuevo post' }) %>
+<%- include('partials/_header') %>
+
+<main>
+  <form class="form" action="/posts" method="POST">
+    <h2 style="margin:0 0 8px">Crear nuevo post</h2>
+    <label for="title">Título</label>
+    <input id="title" name="title" placeholder="Mi primer post" required />
+
+    <label for="content">Contenido</label>
+    <textarea id="content" name="content" placeholder="Escribe algo interesante…" required></textarea>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Publicar</button>
+      <a class="btn btn-outline" href="/">Cancelar</a>
+    </div>
+  </form>
+</main>
+
+<footer class="footer">Hecho con ♥ usando Express + EJS</footer>
+</div>
+</body>
+</html>

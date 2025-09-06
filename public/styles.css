@@ -1,0 +1,205 @@
+:root{
+  --bg: #0b0f14;
+  --card: #121823;
+  --muted: #8aa0b3;
+  --text: #eaf1f6;
+  --primary: #6ae1b7;
+  --danger: #ff6b6b;
+  --warning: #ffd166;
+  --radius: 16px;
+  --shadow: 0 10px 25px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:linear-gradient(180deg,#0b0f14,#0d141e);
+  color:var(--text);
+  font:17px/1.6 'Inter', system-ui,Segoe UI,Roboto,Helvetica,Arial;
+  letter-spacing: 0.01em;
+  min-height: 100vh;
+  transition: background 0.3s;
+}
+.container{
+  max-width:900px;
+  margin:0 auto;
+  padding:32px 16px 0 16px;
+}
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:24px 0 32px;
+}
+.brand{
+  font-weight:900;
+  letter-spacing:.3px;
+  font-size:1.3rem;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.brand-icon{
+  width:28px;
+  height:28px;
+  background:var(--primary);
+  border-radius:8px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.2rem;
+  color:#0b0f14;
+  margin-right:4px;
+  box-shadow:0 2px 8px #0002;
+}
+.brand a{color:var(--text);text-decoration:none}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 20px;
+  border:none;
+  border-radius:14px;
+  cursor:pointer;
+  font-weight:600;
+  font-size:1rem;
+  transition:background .18s, color .18s, box-shadow .18s;
+  box-shadow:0 2px 8px #0001;
+  text-decoration: none !important;
+}
+.btn-primary{
+  background:var(--primary);
+  color:#0b0f14;
+  box-shadow:0 4px 16px #6ae1b733;
+}
+.btn-primary:hover{
+  background:#4fd6a6;
+  color:#0b0f14;
+}
+.btn-outline{
+  background:transparent;
+  color:var(--primary);
+  border:1.5px solid var(--primary);
+}
+.btn-outline:hover{
+  background:var(--primary);
+  color:#0b0f14;
+}
+.btn-danger{
+  background:var(--danger);
+  color:white;
+}
+.btn-danger:hover{
+  background:#e14b4b;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+  margin-bottom:32px;
+}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr);gap:18px}}
+@media (max-width:640px){.grid{grid-template-columns:1fr;gap:14px}}
+.card{
+  background:var(--card);
+  border:1.5px solid #1d2633;
+  border-radius:var(--radius);
+  box-shadow:0 4px 24px #0003;
+  padding:22px 20px 18px 20px;
+  transition:box-shadow .18s, border .18s, transform .18s;
+  position:relative;
+  min-height:180px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.card:hover{
+  box-shadow:0 8px 32px #0005;
+  border:1.5px solid var(--primary);
+  transform:translateY(-2px) scale(1.012);
+}
+.card h3{
+  margin:0 0 10px;
+  font-size:1.13rem;
+  font-weight:700;
+  color:var(--primary);
+  letter-spacing:.01em;
+}
+.card p{
+  color:var(--muted);
+  margin:0 0 14px;
+  font-size:1rem;
+  line-height:1.6;
+}
+.meta{
+  font-size:.85rem;
+  color:#9ab;
+  opacity:.85;
+  margin-bottom:2px;
+}
+.form{
+  background:var(--card);
+  padding:28px 22px 22px 22px;
+  border-radius:var(--radius);
+  box-shadow:0 4px 24px #0002;
+  border:1.5px solid #1d2633;
+  margin-bottom:32px;
+}
+.form label{
+  display:block;
+  margin:10px 0 7px;
+  color:#bcd;
+  font-weight:500;
+}
+.form input,.form textarea{
+  width:100%;
+  padding:13px 15px;
+  background:#0e151f;
+  color:var(--text);
+  border:1.5px solid #1d2a39;
+  border-radius:12px;
+  font-size:1rem;
+  margin-bottom:8px;
+  transition:border .18s;
+}
+.form input:focus,.form textarea:focus{
+  border:1.5px solid var(--primary);
+  outline:none;
+}
+.form textarea{
+  min-height:160px;
+  resize:vertical;
+}
+.form-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:18px;
+}
+.empty{
+  text-align:center;
+  padding:56px 24px;
+  border:1.5px dashed var(--primary);
+  border-radius:var(--radius);
+  opacity:.93;
+  background:rgba(106,225,183,0.03);
+  margin-bottom:32px;
+  font-size:1.15rem;
+  color:var(--muted);
+  box-shadow:0 2px 12px #0001;
+}
+.footer{
+  color:#9ab;
+  text-align:center;
+  margin:48px 0 18px;
+  font-size:.98rem;
+  opacity:.85;
+  letter-spacing:.01em;
+}
+/* Animaciones sutiles */
+@media (hover: hover) {
+  .btn, .card {
+    transition: box-shadow .18s, border .18s, background .18s, color .18s, transform .18s;
+  }
+}

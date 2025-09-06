@@ -1,0 +1,34 @@
+<%- include('partials/_head', { title: 'Inicio' }) %>
+<%- include('partials/_header') %>
+
+<main>
+  <% if (!posts.length) { %>
+    <div class="empty">
+      <p style="font-size:1.2rem;margin-bottom:18px;">Aún no hay publicaciones.<br>¡Crea la primera y comienza tu blog!</p>
+  <a class="btn btn-primary" href="/posts/new" title="Crear post">+</a>
+    </div>
+  <% } else { %>
+    <section class="grid">
+      <% posts.forEach(p => { %>
+        <article class="card">
+          <h3><%= p.title %></h3>
+          <p><%= (p.content.length > 160 ? p.content.slice(0,160) + '…' : p.content) %></p>
+          <div class="meta">Actualizado: <%= new Date(p.updatedAt || p.createdAt).toLocaleString('es-ES') %></div>
+          <div class="form-actions" style="margin-top:10px">
+            <a class="btn btn-outline" href="/posts/<%= p.id %>/edit">Editar</a>
+            <form action="/posts/<%= p.id %>?_method=DELETE" method="POST" onsubmit="return confirm('¿Eliminar este post?')">
+              <button class="btn btn-danger" type="submit">Eliminar</button>
+            </form>
+          </div>
+        </article>
+      <% }) %>
+    </section>
+  <% } %>
+</main>
+
+<footer class="footer">
+  <span style="opacity:.8;">Hecho con <span style="color:var(--primary);font-size:1.1em;">♥</span> usando <b>Express</b> + <b>EJS</b></span>
+</footer>
+</div>
+</body>
+</html>
